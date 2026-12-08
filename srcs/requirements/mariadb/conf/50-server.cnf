@@ -1,0 +1,21 @@
+# [] is a section dedicated to a program that reads it, in this case - the server daemon
+[mysqld]
+
+# listens on all network interfaces (any container can connect)
+bind-address = 0.0.0.0
+
+# Private TCP Port reachable by containers on inception only
+port = 3306 
+
+# The Linux user the server process runs as (not a database user)
+user = mysql
+
+# where database files live
+datadir = /var/lib/mysql 
+
+# Unix socket is a special file used for fast, local-only connections between programs in the same container (no network involved)
+# The file is used by the setup script to configure the temp server, run mariadb-admin ping, and shutdown.
+socket = /var/run/mysqld/mysqld.sock 
+
+# file holding the server daemon's PID
+pid-file = /var/run/mysqld/mysqld.pid 
